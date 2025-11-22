@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Group 6 Portfolio</title>
+  <style>
+    
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { 
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+      background-color: #1e1e1e; 
+      color: #ddd; 
+      line-height: 1.6;
+      padding: 20px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    header h1 {
+      color: #f39c12; 
+      font-size: 2.5em;
+      margin-bottom: 10px;
+    }
+    header p { color: #aaa; font-size: 1.1em; }
+
+    section {
+      background-color: #2c2c2c; 
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+    }
+
+    h2 {
+      color: #f39c12; 
+      cursor: pointer;
+      padding-bottom: 5px;
+      border-bottom: 1px solid #444;
+    }
+
+    .content { display: none; margin-top: 10px; }
+    .content h3 { color: #f39c12; margin: 10px 0 5px 0; }
+    .content p { margin-bottom: 10px; color: #ccc; }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 0.9em;
+      color: #888;
+    }
+
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Group 6 Portfolio</h1>
+  <p>Click on each member's name to see their portfolio</p>
+</header>
+
+<section>
+  <h2 onclick="toggleContent('aquino')">Aquino</h2>
+  <div id="aquino" class="content">
+    <h3>Prelim, Midterm, Finals HOA</h3>
+    <p><a href="https://github.com/qclaquino/CPE232_AQUINO-CHRISTOPHER-LANCE-.git" target="_blank">
+    https://github.com/qclaquino/CPE232_AQUINO-CHRISTOPHER-LANCE-.git
+  </a></p>
+    <h3>Prelim Exam</h3>
+    <p><a href="https://github.com/qclaquino/CPE232_AQUINO-CHRISTOPHER-LANCE-.git" target="_blank">
+    https://github.com/qclaquino/CPE232_AQUINO-CHRISTOPHER-LANCE-.git
+  </a></p>
+    <h3>Midterm Exam</h3>
+    <p><a href="https://github.com/qclaquino/MIDTERM_AQUINO.git" target="_blank">
+    https://github.com/qclaquino/MIDTERM_AQUINO.git
+  </a></p>
+    <h3>Final Exam</h3>
+    <p><a href="https://github.com/qclaquino/Final_Exam_Aquino.git" target="_blank">
+    https://github.com/qclaquino/Final_Exam_Aquino.git
+  </a></p>
+    <h3>Reflection & Learnings</h3>
+    <p>I learned how different technologies come together to automate deployment in a more professional and scalable way. Building the static web application helped me appreciate the importance of clear structure and user-friendly navigation. Creating the Docker image taught me how applications can become portable and consistent across machines. Using Ansible to automate the whole setup showed me how powerful configuration management is in real-world environments because it reduces manual errors and speeds up deployment. At first, it was challenging to connect all these tools, but as I progressed, I felt more confident managing services across different operating systems like CentOS and Ubuntu. Overall, this experience strengthened my understanding of DevOps practices and made me realize how essential automation and containerization are in modern IT workflows.</p>
+  </div>
+</section>
+
+<section>
+  <h2 onclick="toggleContent('julongbayan')">Julongbayan</h2>
+  <div id="julongbayan" class="content">
+    <h3>Prelim, Midterm, Finals HOA</h3>
+    <p><a href="https://github.com/JulongbayanDanielleAdrian/CPE212_Julongbayan.git" target="_blank">
+    https://github.com/JulongbayanDanielleAdrian/CPE212_Julongbayan.git
+  </a></p>
+    <h3>Prelim Exam</h3>
+    <p><a href="https://github.com/JulongbayanDanielleAdrian/Julongbayan_PrelimExam.git" target="_blank">
+   https://github.com/JulongbayanDanielleAdrian/Julongbayan_PrelimExam.git
+  </a></p>
+    <h3>Midterm Exam</h3>
+    <p><a href="https://github.com/JulongbayanDanielleAdrian/CPE_MIDEXAM_JULONGBAYAN.git" target="_blank">
+    https://github.com/JulongbayanDanielleAdrian/CPE_MIDEXAM_JULONGBAYAN.git
+  </a></p>
+    <h3>Final Exam</h3>
+    <p><a href="https://github.com/JulongbayanDanielleAdrian/Final_Exam_Julongbayan.git" target="_blank">
+    https://github.com/JulongbayanDanielleAdrian/Final_Exam_Julongbayan.git
+  </a></p>
+    <h3>Reflection & Learnings</h3>
+    <p>This project successfully produced a static portfolio web application for each team member and containerized it with a Dockerfile, while using Ansible playbooks to build and run the Docker images across one CentOS and two Ubuntu VMs. The deliverables, which are the web app, Dockerfile, Ansible playbooks, deployment proofs, and a video walkthrough, to demonstrate our ability to automate container creation and deployment. Through this work, we strengthened practical skills in Ansible, Docker, and teamwork while producing a reproducible deployment process.</p>
+  </div>
+</section>
+  
+  <section>
+  <h2 onclick="toggleContent('oracion')">Oracion</h2>
+  <div id="oracion" class="content">
+    <h3>Prelim, Midterm, Finals HOA</h3>
+    <p><a href="https://github.com/nayaganda/CPE212_Oracion.git" target="_blank">
+    https://github.com/nayaganda/CPE212_Oracion.git
+  </a></p>
+    <p><a href="https://github.com/nayaganda/HOA8_Oracion.git" target="_blank">
+    https://github.com/nayaganda/HOA8_Oracion.git
+  </a></p>
+    <p><a href="https://github.com/nayaganda/HOA9_Oracion.git" target="_blank">
+    https://github.com/nayaganda/HOA9_Oracion.git
+  </a></p>
+    <h3>Prelim Exam</h3>
+    <p><a href="https://github.com/JulongbayanDanielleAdrian/Julongbayan_PrelimExam.git" target="_blank">
+   https://github.com/JulongbayanDanielleAdrian/Julongbayan_PrelimExam.git
+  </a></p>
+    <h3>Midterm Exam</h3>
+    <p><a href="https://github.com/nayaganda/CPE_MIDEXAM_ORACION.git" target="_blank">
+   https://github.com/nayaganda/CPE_MIDEXAM_ORACION.git
+  </a></p>
+    <h3>Final Exam</h3>
+    <p><a href="https://github.com/nayaganda/Final_Exam_Oracion.git" target="_blank">
+    https://github.com/nayaganda/Final_Exam_Oracion.git
+  </a></p>
+    <h3>Reflection & Learnings</h3>
+    <p>This project successfully produced a static portfolio web application for each team member and containerized it with a Dockerfile, while using Ansible playbooks to build and run the Docker images across one CentOS and two Ubuntu VMs. The deliverables, which are the web app, Dockerfile, Ansible playbooks, deployment proofs, and a video walkthrough, to demonstrate our ability to automate container creation and deployment. Through this work, we strengthened practical skills in Ansible, Docker, and teamwork while producing a reproducible deployment process.</p>
+  </div>
+</section>
+  
+<section>
+  <h2 onclick="toggleContent('pronebo')">Pronebo</h2>
+  <div id="pronebo" class="content">
+    <h3>Prelim, Midterm, and Finals HOA</h3>
+<p><a href="https://github.com/ChloeMargarettePronebo/CPE212_Pronebo" target="_blank">
+    https://github.com/ChloeMargarettePronebo/CPE212_Pronebo
+  </a></p>
+    <p><a href="https://github.com/ChloeMargarettePronebo/Pronebo_Docker
+" target="_blank">
+    https://github.com/ChloeMargarettePronebo/Pronebo_Docker
+  </a></p>
+    <h3>Prelim Exam</h3>
+    <p>
+  <a href="https://github.com/ChloeMargarettePronebo/Pronebo_PrelimExam" target="_blank">
+    https://github.com/ChloeMargarettePronebo/Pronebo_PrelimExam
+  </a>
+</p>
+
+    <h3>Midterm Exam</h3>
+    <p>
+  <a href="https://github.com/ChloeMargarettePronebo/Pronebo_MidtermExam" target="_blank">
+    https://github.com/ChloeMargarettePronebo/Pronebo_MidtermExam
+  </a>
+</p>
+    <h3>Final Exam</h3>
+    <p>
+  <a href="https://github.com/ChloeMargarettePronebo/FInal_Exam_Pronebo" target="_blank">
+    https://github.com/ChloeMargarettePronebo/FInal_Exam_Pronebo
+  </a>
+</p>
+
+    <h3>Reflection & Learnings</h3>
+    <p>Through this project, we created a static portfolio web application for each team member and packaged it in a Docker container. We wrote Ansible playbooks to automate building and running the Docker images on one CentOS and two Ubuntu VMs. This project helped us practice using Docker and Ansible for deployment, understand containerization workflows, and collaborate effectively as a team. It also showed us how to create a reproducible process for sharing and running applications across different environments.</p>
+  </div>
+</section>
+
+<footer>
+  <p>Final Project in CPE 212</p>
+</footer>
+
+<script>
+  function toggleContent(id) {
+    const c = document.getElementById(id);
+    c.style.display = (c.style.display === 'block') ? 'none' : 'block';
+  }
+</script>
+
+</body>
+</html>
+

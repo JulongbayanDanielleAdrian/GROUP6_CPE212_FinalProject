@@ -1,0 +1,54 @@
+---
+- name: Run Portfolio Web App Container
+  hosts: all
+  become: yes
+  tasks:
+    - name: Ensure Docker is running
+      service:
+        name: docker
+        state: started
+        enabled: yes
+
+    - name: Stop existing portfolio container if running
+      command: docker stop portfolio-app
+      ignore_errors: yes
+
+    - name: Remove existing portfolio container if exists
+      command: docker rm portfolio-app
+      ignore_errors: yes
+
+    - name: Run portfolio container
+      command: >
+        docker run -d
+        --name portfolio-app
+        -p 8080:80
+        --restart unless-stopped
+        portfolio:latest
+      register: container_output
+
+    - name: Display container ID
+      debug:
+        msg: "Container started with ID: {{ container_output.stdout }}"
+
+    - name: Wait for container to be ready
+      wait_for:
+        port: 8080
+        delay: 2
+        timeout: 30
+
+    - name: Verify container is running
+      command: docker ps -f name=portfolio-app
+      register: container_status
+
+    - name: Display container status
+      debug:
+        var: container_status.stdout_lines
+
+    - name: Get container logs
+      command: docker logs portfolio-app
+      register: logs
+
+    - name: Display container logs
+      debug:
+        var: logs.stdout_lines
+

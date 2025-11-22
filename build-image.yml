@@ -1,0 +1,66 @@
+---
+- name: Build Docker Image for Portfolio Web App
+  hosts: all
+  become: yes
+  tasks:
+    - name: Check if Docker is installed
+      command: docker --version
+      register: docker_installed
+      ignore_errors: yes
+      changed_when: false
+
+    - name: Complete Docker repository cleanup (only if Docker not installed)
+      block:
+        - name: Remove ALL Docker repository files
+          shell: |
+            rm -f /etc/apt/sources.list.d/docker.list
+            rm -f /etc/apt/sources.list.d/archive_uri-*.list
+            rm -f /etc/apt/keyrings/docker.asc
+            rm -f /etc/apt/keyrings/docker.gpg
+            rm -f /usr/share/keyrings/docker-archive-keyring.gpg
+          ignore_errors: yes
+
+        - name: Update apt cache after cleanup
+          shell: apt-get update
+          ignore_errors: yes
+
+        - name: Install Docker using official script
+          shell: curl -fsSL https://get.docker.com | sh
+      when: 
+        - docker_installed.rc != 0
+        - ansible_os_family == "Debian"
+
+    - name: Install Docker on CentOS (only if Docker not installed)
+      shell: curl -fsSL https://get.docker.com | sh
+      when: 
+        - docker_installed.rc != 0
+        - ansible_os_family == "RedHat"
+
+    - name: Ensure Docker service is running
+      service:
+        name: docker
+        state: started
+        enabled: yes
+
+    - name: Copy webapp folder to remote host
+      copy:
+        src: webapp/
+        dest: /tmp/webapp/
+        mode: 0755
+
+    - name: Build docker image
+      command: docker build -t portfolio:latest /tmp/webapp
+      register: build_output
+
+    - name: Display build output
+      debug:
+        var: build_output.stdout_lines
+
+    - name: Verify image was created
+      command: docker images portfolio:latest
+      register: image_check
+
+    - name: Display image information
+      debug:
+        var: image_check.stdout_lines
+
